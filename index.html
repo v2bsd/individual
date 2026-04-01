@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payments Dashboard</title>
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, Arial;
+    background: #f6f9fc;
+}
+.header {
+    background: #0a2540;
+    color: white;
+    padding: 12px 20px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+}
+.logo {
+    font-weight: bold;
+}
+.container {
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.grid {
+    display: flex;
+    gap: 20px;
+}
+.grid .card {
+    flex: 1;
+}
+.title {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+.big {
+    font-size: 22px;
+    font-weight: bold;
+}
+.label {
+    color: #666;
+    font-size: 13px;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.table th, .table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+.status {
+    color: green;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">Freelance Payments</div>
+    <div>
+        URL: https://v2bsd.github.io/individual |
+        Time: <span id="time"></span>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <div class="title">Account</div>
+        <div class="label">Owner</div>
+        <div class="big">XUEZHI WANG</div>
+
+        <div class="label">Business Type</div>
+        <div>Freelance Developer</div>
+
+        <div class="label">Usage</div>
+        <div>Online payments, SaaS subscriptions (OpenAI, tools)</div>
+
+        <div class="label">Email</div>
+        <div>isyuezhi@foxmail.com</div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="label">Balance</div>
+            <div class="big">$1,540</div>
+        </div>
+        <div class="card">
+            <div class="label">Monthly Volume</div>
+            <div class="big">$515</div>
+        </div>
+        <div class="card">
+            <div class="label">Successful Payments</div>
+            <div class="big">3</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="title">Recent Payments</div>
+        <table class="table">
+            <tr>
+                <th>Payment ID</th>
+                <th>Date</th>
+                <th>Client</th>
+                <th>Service</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>#PAY-83921</td>
+                <td>2026-03-29</td>
+                <td>Jerry L.</td>
+                <td>Web App Development</td>
+                <td>$260</td>
+                <td class="status">Paid</td>
+            </tr>
+            <tr>
+                <td>#PAY-83902</td>
+                <td>2026-03-16</td>
+                <td>Kangbao Wu</td>
+                <td>API Integration</td>
+                <td>$160</td>
+                <td class="status">Paid</td>
+            </tr>
+            <tr>
+                <td>#PAY-83877</td>
+                <td>2026-03-02</td>
+                <td>David W.</td>
+                <td>Automation Script</td>
+                <td>$95</td>
+                <td class="status">Paid</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function updateTime() {
+    const now = new Date();
+    document.getElementById("time").innerText = now.toLocaleString();
+}
+updateTime();
+setInterval(updateTime, 1000);
+</script>
+
+</body>
+</html>
